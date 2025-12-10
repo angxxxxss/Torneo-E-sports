@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Torneo E-Sports</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="root">
+        <!-- Login Page -->
+        <div id="loginPage" class="page active">
+            <div class="login-container">
+                <h1>Gestione Torneo E-Sports</h1>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <div id="loginError" class="error-message"></div>
+                </form>
+                <p class="hint">Username: admin | Password: admin123</p>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="mainApp" class="page">
+            <!-- Navigation Bar -->
+            <nav class="navbar">
+                <div class="navbar-brand">
+                    <h1>Torneo E-Sports</h1>
+                </div>
+                <ul class="navbar-menu">
+                    <li><a href="#" onclick="showPage('games')">Videogiochi</a></li>
+                    <li><a href="#" onclick="showPage('students')">Studenti</a></li>
+                    <li><a href="#" onclick="showPage('teams')">Squadre</a></li>
+                    <li><a href="#" onclick="showPage('teachers')">Docenti</a></li>
+                    <li><a href="#" onclick="showPage('matches')">Partite</a></li>
+                    <li><a href="#" onclick="showPage('bracket')">Tabellone</a></li>
+                    <li><a href="#" onclick="handleLogout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="container">
+                <!-- Games Page -->
+                <div id="gamesPage" class="content-page active">
+                    <div class="page-header">
+                        <h2>Gestione Videogiochi</h2>
+                        <button class="btn btn-primary" onclick="openGameModal()">+ Nuovo Gioco</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="gameSearch" placeholder="Cerca per nome..." onkeyup="filterGames()">
+                    </div>
+                    <div id="gamesList" class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>N. Giocatori/Squadra</th>
+                                    <th>Immagine</th>
+                                    <th>Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gamesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Students Page -->
+                <div id="studentsPage" class="content-page">
+                    <div class="page-header">
+                        <h2>Gestione Studenti</h2>
+                        <button class="btn btn-primary" onclick="openStudentModal()">+ Nuovo Studente</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="studentSearch" placeholder="Cerca per nome o CF..." onkeyup="filterStudents()">
+                    </div>
+                    <div id="studentsList" class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Codice Fiscale</th>
+                                    <th>Nome</th>
+                                    <th>Cognome</th>
+                                    <th>Classe</th>
+                                    <th>Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Teams Page -->
+                <div id="teamsPage" class="content-page">
+                    <div class="page-header">
+                        <h2>Gestione Squadre</h2>
+                        <button class="btn btn-primary" onclick="openTeamModal()">+ Nuova Squadra</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="teamSearch" placeholder="Cerca per nome..." onkeyup="filterTeams()">
+                    </div>
+                    <div id="teamsList" class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Gioco</th>
+                                    <th>Capitano</th>
+                                    <th>N. Giocatori</th>
+                                    <th>Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teamsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Teachers Page -->
+                <div id="teachersPage" class="content-page">
+                    <div class="page-header">
+                        <h2>Gestione Docenti</h2>
+                        <button class="btn btn-primary" onclick="openTeacherModal()">+ Nuovo Docente</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="teacherSearch" placeholder="Cerca per nome..." onkeyup="filterTeachers()">
+                    </div>
+                    <div id="teachersList" class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Cognome</th>
+                                    <th>Email</th>
+                                    <th>Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Matches Page -->
+                <div id="matchesPage" class="content-page">
+                    <div class="page-header">
+                        <h2>Gestione Partite</h2>
+                        <button class="btn btn-primary" onclick="openMatchModal()">+ Nuova Partita</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="matchSearch" placeholder="Cerca per turno..." onkeyup="filterMatches()">
+                    </div>
+                    <div id="matchesList" class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Gioco</th>
+                                    <th>Turno</th>
+                                    <th>Data</th>
+                                    <th>Ora</th>
+                                    <th>Squadra 1</th>
+                                    <th>Squadra 2</th>
+                                    <th>Risultato</th>
+                                    <th>Vincitore</th>
+                                    <th>Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody id="matchesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Bracket Page -->
+                <div id="bracketPage" class="content-page">
+                    <div class="page-header">
+                        <h2>Tabellone Torneo</h2>
+                        <div class="form-group inline">
+                            <label for="bracketGameFilter">Seleziona Gioco:</label>
+                            <select id="bracketGameFilter" onchange="loadBracket()">
+                                <option value="">Selezionare un gioco...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="bracketContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Game Modal -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('gameModal')">&times;</span>
+            <h2 id="gameModalTitle">Nuovo Gioco</h2>
+            <form id="gameForm" onsubmit="handleGameSubmit(event)">
+                <div class="form-group">
+                    <label for="gameName">Nome *</label>
+                    <input type="text" id="gameName" required>
+                </div>
+                <div class="form-group">
+                    <label for="gamePlayerCount">N. Giocatori per Squadra *</label>
+                    <input type="number" id="gamePlayerCount" min="1" required>
+                </div>
+                <div class="form-error" id="gameFormError"></div>
+                <button type="submit" class="btn btn-primary">Salva</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('gameModal')">Annulla</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('studentModal')">&times;</span>
+            <h2 id="studentModalTitle">Nuovo Studente</h2>
+            <form id="studentForm" onsubmit="handleStudentSubmit(event)">
+                <div class="form-group">
+                    <label for="studentCF">Codice Fiscale *</label>
+                    <input type="text" id="studentCF" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentName">Nome *</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentSurname">Cognome *</label>
+                    <input type="text" id="studentSurname" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentClass">Classe *</label>
+                    <input type="text" id="studentClass" placeholder="es. 1A, 2B..." required>
+                </div>
+                <div class="form-error" id="studentFormError"></div>
+                <button type="submit" class="btn btn-primary">Salva</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('studentModal')">Annulla</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Team Modal -->
+    <div id="teamModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('teamModal')">&times;</span>
+            <h2 id="teamModalTitle">Nuova Squadra</h2>
+            <form id="teamForm" onsubmit="handleTeamSubmit(event)">
+                <div class="form-group">
+                    <label for="teamName">Nome Squadra *</label>
+                    <input type="text" id="teamName" required>
+                </div>
+                <div class="form-group">
+                    <label for="teamGame">Gioco *</label>
+                    <select id="teamGame" onchange="updateTeamMemberSlots()" required>
+                        <option value="">Selezionare un gioco...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="teamCaptain">Capitano *</label>
+                    <select id="teamCaptain" required>
+                        <option value="">Selezionare un capitano...</option>
+                    </select>
+                </div>
+                <div id="teamMembersContainer">
+                    <label>Giocatori *</label>
+                    <div id="teamMemberSlots"></div>
+                </div>
+                <div class="form-error" id="teamFormError"></div>
+                <button type="submit" class="btn btn-primary">Salva</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('teamModal')">Annulla</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Teacher Modal -->
+    <div id="teacherModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('teacherModal')">&times;</span>
+            <h2 id="teacherModalTitle">Nuovo Docente</h2>
+            <form id="teacherForm" onsubmit="handleTeacherSubmit(event)">
+                <div class="form-group">
+                    <label for="teacherName">Nome *</label>
+                    <input type="text" id="teacherName" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacherSurname">Cognome *</label>
+                    <input type="text" id="teacherSurname" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacherEmail">Email</label>
+                    <input type="email" id="teacherEmail">
+                </div>
+                <div class="form-error" id="teacherFormError"></div>
+                <button type="submit" class="btn btn-primary">Salva</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('teacherModal')">Annulla</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Match Modal -->
+    <div id="matchModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('matchModal')">&times;</span>
+            <h2 id="matchModalTitle">Nuova Partita</h2>
+            <form id="matchForm" onsubmit="handleMatchSubmit(event)">
+                <div class="form-group">
+                    <label for="matchGame">Gioco *</label>
+                    <select id="matchGame" onchange="updateTeamsForMatch()" required>
+                        <option value="">Selezionare un gioco...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="matchRound">Turno *</label>
+                    <select id="matchRound" required>
+                        <option value="">Selezionare...</option>
+                        <option value="Sedicesimi">Sedicesimi</option>
+                        <option value="Ottavi">Ottavi</option>
+                        <option value="Quarti">Quarti</option>
+                        <option value="Semifinale">Semifinale</option>
+                        <option value="Finale">Finale</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="matchTeam1">Squadra 1 *</label>
+                    <select id="matchTeam1" required>
+                        <option value="">Selezionare...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="matchTeam2">Squadra 2 *</label>
+                    <select id="matchTeam2" required>
+                        <option value="">Selezionare...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="matchDate">Data *</label>
+                    <input type="date" id="matchDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="matchTime">Ora *</label>
+                    <input type="time" id="matchTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="matchTeacher">Docente Supervisore *</label>
+                    <select id="matchTeacher" required>
+                        <option value="">Selezionare...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="matchCommentator">Commentatore</label>
+                    <select id="matchCommentator">
+                        <option value="">Nessuno</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="matchScore">Punteggio Finale (es. 2-1)</label>
+                    <input type="text" id="matchScore" placeholder="es. 2-1">
+                </div>
+                <div class="form-group">
+                    <label for="matchWinner">Squadra Vincitrice</label>
+                    <select id="matchWinner">
+                        <option value="">Nessuno</option>
+                    </select>
+                </div>
+                <div class="form-error" id="matchFormError"></div>
+                <button type="submit" class="btn btn-primary">Salva</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('matchModal')">Annulla</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
